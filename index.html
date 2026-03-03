@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>입주예정자협의회 법률 AI 플랫폼 — 종합 기획서 v2.0</title>
+<style>
+:root{
+  --black:#111;--mid:#555;--light:#888;--border:#e0e0e0;
+  --bg-h:#f0f0f0;--page:940px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  font-size:14.5px;line-height:1.85;color:var(--black);background:#fff;
+  padding:56px 24px 100px;}
+.wrap{max-width:var(--page);margin:0 auto;}
+
+/* 헤더 */
+.doc-header{margin-bottom:60px;}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--light);margin-bottom:16px;}
+h1{font-size:30px;font-weight:900;line-height:1.25;margin-bottom:12px;}
+.sub{font-size:15px;color:var(--mid);margin-bottom:16px;}
+.meta{font-size:12.5px;color:var(--light);}
+.meta span{margin-right:22px;}
+
+/* TOC */
+.toc{border:1.5px solid var(--black);padding:24px 30px;margin-bottom:60px;}
+.toc-t{font-weight:800;font-size:13px;letter-spacing:.05em;margin-bottom:14px;}
+.toc ol{padding-left:20px;}
+.toc li{margin-bottom:4px;font-size:13.5px;}
+.toc a{color:var(--black);text-decoration:none;}
+.toc a:hover{text-decoration:underline;}
+.toc .sub-item{padding-left:16px;font-size:13px;color:var(--mid);}
+.toc .sub-item .new{font-weight:700;color:#b00;}
+
+/* 파트 구분 */
+.part-divider{
+  margin:60px 0 40px;
+  padding:14px 20px;
+  background:var(--black);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+/* 섹션 */
+section{margin-bottom:56px;}
+h2{font-size:21px;font-weight:900;padding-bottom:10px;
+  border-bottom:2.5px solid var(--black);margin-bottom:24px;}
+h3{font-size:15.5px;font-weight:800;margin-top:30px;margin-bottom:12px;}
+h4{font-size:14px;font-weight:700;margin-top:22px;margin-bottom:8px;color:var(--mid);}
+p{margin-bottom:14px;}
+ul,ol{padding-left:22px;margin-bottom:16px;}
+li{margin-bottom:6px;}
+strong{font-weight:700;}
+code{font-family:'Menlo','Courier New',monospace;font-size:12.5px;
+  background:#f4f4f4;padding:1px 6px;border-radius:3px;}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:13.5px;}
+th{background:var(--bg-h);color:var(--black);font-weight:700;
+  text-align:left;padding:10px 14px;}
+td{background:#fff;padding:10px 14px;vertical-align:top;
+  border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+
+/* 콜아웃 */
+.callout{border-left:4px solid var(--black);background:#fafafa;
+  padding:14px 20px;margin-bottom:20px;font-size:13.5px;}
+.callout strong{display:block;margin-bottom:4px;font-size:14px;}
+.callout.red{border-left-color:#b00;}
+.callout.green{border-left-color:#197;}
+
+/* 비교표 */
+.compare{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px;
+  border:1.5px solid var(--black);}
+.c-col{padding:18px 20px;}
+.c-col:first-child{border-right:1.5px solid var(--black);}
+.c-lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--light);margin-bottom:10px;}
+.c-col ul{padding-left:16px;}
+.c-col li{font-size:13.5px;margin-bottom:5px;}
+
+/* 플로우 */
+.flow{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px;
+  margin:16px 0 24px;}
+.fb{border:1.5px solid var(--black);padding:8px 14px;font-size:12.5px;
+  font-weight:700;text-align:center;min-width:80px;}
+.fb.dark{background:var(--black);color:#fff;}
+.fb.gray{background:#f0f0f0;}
+.fa{font-size:18px;color:var(--mid);align-self:center;padding:0 2px;}
+
+/* 대화 시뮬레이션 */
+.chat-box{border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;margin-bottom:24px;}
+.chat-header{background:var(--black);color:#fff;padding:10px 16px;
+  font-size:13px;font-weight:700;}
+.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px;
+  background:#fafafa;}
+.msg{max-width:78%;font-size:13px;line-height:1.7;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.bubble{padding:10px 14px;border-radius:12px;}
+.msg.ai .bubble{background:var(--black);color:#fff;
+  border-radius:12px 12px 12px 2px;}
+.msg.user .bubble{background:#e8e8e8;color:var(--black);
+  border-radius:12px 12px 2px 12px;}
+.msg-label{font-size:11px;color:var(--light);margin-bottom:4px;}
+.msg.user .msg-label{text-align:right;}
+.cta-bubble{border:1.5px solid var(--black);background:#fff;
+  border-radius:8px;padding:10px 14px;font-size:13px;margin-top:6px;
+  max-width:78%;}
+.cta-bubble button-sim{display:block;background:var(--black);color:#fff;
+  padding:8px 16px;font-size:12.5px;border-radius:6px;margin-top:8px;
+  font-weight:700;}
+.final-msg{border:1px dashed #197;background:#f5fffd;padding:12px 16px;
+  border-radius:8px;text-align:center;font-size:13px;}
+
+/* 와이어프레임 */
+.wf{border:2px dashed #ccc;margin-bottom:24px;background:#fafafa;}
+.wf-h{background:var(--bg-h);padding:8px 16px;font-size:12px;
+  font-weight:700;letter-spacing:.05em;}
+.wf-b{padding:16px;}
+.wf-block{border:1px solid #ccc;background:#fff;padding:7px 12px;
+  font-size:12px;text-align:center;}
+.wf-dark{background:var(--black);color:#fff;border-color:var(--black);}
+.wf-gray{background:#e0e0e0;border-color:#bbb;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+
+/* 태그/뱃지 */
+.tag{display:inline-block;border:1px solid var(--black);font-size:11px;
+  font-weight:700;padding:2px 8px;margin-right:6px;margin-bottom:4px;
+  letter-spacing:.04em;}
+.tag.new{background:var(--black);color:#fff;}
+.p1,.p2,.p3{font-size:11.5px;font-weight:700;padding:2px 8px;border:1px solid;}
+.p1{border-color:#b00;color:#b00;}
+.p2{border-color:#e67e22;color:#e67e22;}
+.p3{border-color:#888;color:#888;}
+
+/* 와이어프레임 레이아웃 박스 */
+.wf-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
+.wf-fill{flex:1;}
+
+/* 화살표 내 텍스트 */
+.step-num{display:inline-flex;width:22px;height:22px;background:var(--black);
+  color:#fff;font-size:11px;font-weight:700;align-items:center;
+  justify-content:center;border-radius:50%;margin-right:8px;flex-shrink:0;}
+
+/* 풋터 */
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--light);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 문서 헤더 ===== -->
+<header class="doc-header">
+  <div class="kicker">법무법인 더 에이치 황해 — 집단등기팀 사업 기획</div>
+  <h1>입주예정자협의회<br>법률 AI 플랫폼 종합 기획서</h1>
+  <p class="sub">시장 분석 · 경쟁사 비교 · 플랫폼 설계 · AI 상담 시스템 설계 통합본</p>
+  <div class="meta">
+    <span>작성일: 2026. 03. 03</span>
+    <span>버전: <strong>v2.0 (피드백 반영)</strong></span>
+    <span>기준 레퍼런스: classaction.lawfirmthe-h.com</span>
+  </div>
+</header>
+
+<!-- ===== TOC ===== -->
+<nav class="toc">
+  <div class="toc-t">목차 (v2.0 변경 사항)</div>
+  <ol>
+    <li><a href="#p1s1">PART 1 — 시장 환경 분석</a>
+      <div class="sub-item">1.1 입주예정자협의회(입예협)란 무엇인가</div>
+      <div class="sub-item">1.2 입예협 생태계와 법무법인의 수익 구조</div>
+    </li>
+    <li><a href="#p1s2">PART 2 — 황해 집단등기팀 현황 분석</a>
+      <div class="sub-item">2.1 현재 운영 방식</div>
+      <div class="sub-item">2.2 수익 파이프라인 구조</div>
+    </li>
+    <li><a href="#p2s1">PART 3 — 경쟁 로펌 심층 분석</a>
+      <div class="sub-item">3.1 주요 경쟁사 (태성·청연 등)</div>
+      <div class="sub-item">3.2 등기관리시스템 분석 (eregister.co.kr) <span class="new">v2.0 추가</span></div>
+      <div class="sub-item">3.3 황해 vs 경쟁사 격차 분석</div>
+    </li>
+    <li><a href="#p3s1">PART 4 — 플랫폼 전략 방향</a>
+      <div class="sub-item">4.1 기획 방향 및 서비스 컨셉</div>
+      <div class="sub-item">4.2 classaction 사이트 디자인 시스템 활용 전략</div>
+      <div class="sub-item">4.3 사이트 전체 구조 설계</div>
+    </li>
+    <li><a href="#p4s1">PART 5 — 페이지별 상세 설계</a>
+      <div class="sub-item">5.1 메인(홈) 페이지</div>
+      <div class="sub-item">5.2 집단등기 신청 페이지</div>
+      <div class="sub-item">5.3 담당 단지 현황 페이지 (목록)</div>
+      <div class="sub-item">5.4 담당 단지 상세 페이지 <span class="new">v2.0 추가</span></div>
+      <div class="sub-item">5.5 등기관리시스템 (황해 버전) <span class="new">v2.0 추가</span></div>
+    </li>
+    <li><a href="#p5s1">PART 6 — AI 법률 상담 시스템 상세 설계</a>
+      <div class="sub-item">6.1 AI 상담 vs 단순 Q&A 분리 <span class="new">v2.0 수정</span></div>
+      <div class="sub-item">6.2 B2B: 입예협 법률 쟁점 파악 AI</div>
+      <div class="sub-item">6.3 B2C: 개인 사건화 AI (사실관계 수집)</div>
+      <div class="sub-item">6.4 AI → 변호사 핸드오프 설계 (카카오 알림톡) <span class="new">v2.0 수정</span></div>
+      <div class="sub-item">6.5 시스템 프롬프트 설계</div>
+    </li>
+    <li><a href="#p6s1">PART 7 — 개발 로드맵 & 우선순위</a></li>
+    <li><a href="#p7s1">PART 8 — 기대 효과 & 수익 모델</a></li>
+  </ol>
+</nav>
+
+<!-- ============================= PART 1 ============================= -->
+<div class="part-divider">PART 1 — 시장 환경 분석</div>
+
+<section id="p1s1">
+<h2>1. 입주예정자협의회(입예협)란 무엇인가</h2>
+
+<h3>1.1 정의 및 법적 성격</h3>
+<p>입주예정자협의회(이하 "입예협")는 신축 아파트·오피스텔 등의 수분양자들이 준공·입주 전 단계에서 자발적으로 구성하는 임의단체다. 분양계약 체결 이후, 실제 입주가 이루어지기 전까지의 기간 동안 공동의 이익을 위해 활동한다.</p>
+<!-- ... (이전 기획서와 동일한 내용 생략) ... -->
+
+<h3>1.2 입예협 생태계와 법무법인의 수익 구조</h3>
+<ol>
+  <li><strong>집단등기 법무법인 선정</strong> — 소유권이전등기·근저당권설정등기를 일괄 대행할 법무법인 또는 법무사 선발. 최대 관심사</li>
+  <li><strong>잔금대출 은행 협상</strong> — 유리한 금리·한도로 집단대출을 협상해 줄 금융기관 선정</li>
+  <li><strong>사전점검 지원</strong> — 입주 전 하자 점검 체크리스트 배포, 전문가 동행 등</li>
+  <li><strong>시공사·분양사 협의</strong> — 변경시공 이의, 공기 지연 항의, 공용시설 요구</li>
+  <li><strong>입주박람회 기획</strong> — 인테리어·이사·가구 공동구매 행사 운영</li>
+  <li><strong>입주 후 입대위 전환</strong> — 입주자대표회의(입대위) 구성 준비, 관리규약 초안 검토</li>
+</ol>
+<div class="callout">
+  <strong>왜 법무법인이 입예협을 중시하는가</strong>
+  입예협이 법무법인을 선정하면, 해당 로펌은 ① 집단등기 수임(1차 직접 수익) ② 입주 후 하자 발견 시 하자소송 의뢰(2차 수익) ③ 입주민 개인 법률 문제 수임(3차 수익) 순서로 장기 고객 관계가 형성된다. 단지 하나를 선점하면 3년~10년에 걸쳐 복합적인 수익이 발생하는 구조다.
+</div>
+</section>
+
+<!-- ============================= PART 2 ============================= -->
+<div class="part-divider">PART 2 — 황해 집단등기팀 현황 분석</div>
+
+<section id="p1s2">
+<h2>2. 황해 집단등기팀 현황 분석</h2>
+<h3>2.1 현재 운영 방식</h3>
+<p>법무법인 더 에이치 황해는 업무 분야 4개 중 하나로 <strong>입주예정자협의회 지원(집단등기)</strong>을 운영한다.</p>
+<!-- ... (이전 기획서와 동일한 내용 생략) ... -->
+<h3>2.2 수익 파이프라인 구조</h3>
+<div class="flow">
+  <div class="fb">입예협 카페<br>발굴·선정</div>
+  <div class="fa">→</div>
+  <div class="fb dark">무료 법률 자문<br>신뢰 구축</div>
+  <div class="fa">→</div>
+  <div class="fb">집단등기<br>수임 계약</div>
+  <div class="fa">→</div>
+  <div class="fb">잔금대출<br>은행 협상</div>
+  <div class="fa">→</div>
+  <div class="fb">입주 후<br>하자소송</div>
+  <div class="fa">→</div>
+  <div class="fb dark">개인 법률<br>사건 수임</div>
+</div>
+</section>
+
+<!-- ============================= PART 3 ============================= -->
+<div class="part-divider">PART 3 — 경쟁 로펌 심층 분석</div>
+<section id="p2s1">
+<h2>3. 경쟁 로펌 심층 분석</h2>
+<h3>3.1 주요 경쟁사 (태성·청연 등)</h3>
+<!-- ... (이전 기획서와 동일한 내용 생략) ... -->
+<h3>3.2 <span class="new">v2.0</span> 등기관리시스템 분석 (eregister.co.kr)</h3>
+<p>법무법인 태성은 입예협 시장의 강력한 경쟁자이며, <strong>eregister.co.kr</strong> 이라는 전용 등기관리시스템을 선제적으로 구축하여 운영 중이다. 이 시스템을 분석하여 우리가 만들 시스템의 방향을 설정한다.</p>
+<h4>시스템 핵심 기능</h4>
+<div class="compare">
+  <div class="c-col">
+    <div class="c-lbl">B2C (개인 입주자용)</div>
+    <ul>
+      <li><strong>기능</strong>: 개별 세대 등기 진행 상황 조회</li>
+      <li><strong>인증</strong>: 아파트 선택 + 동/호 + 생년월일 6자리</li>
+      <li><strong>UX</strong>: 간단한 폼 입력 후 결과 확인</li>
+    </ul>
+  </div>
+  <div class="c-col">
+    <div class="c-lbl">B2B (입예협용)</div>
+    <ul>
+      <li><strong>기능</strong>: 단지 전체 등기 현황 일괄 모니터링</li>
+      <li><strong>인증</strong>: 아이디/패스워드 로그인</li>
+      <li><strong>UX</strong>: 관계자 전용 로그인 후 관리자 대시보드 접근</li>
+    </ul>
+  </div>
+</div>
+<h4>기술 및 보안 수준 분석</h4>
+<table>
+  <thead><tr><th>항목</th><th>분석 내용</th><th>우리의 기회</th></tr></thead>
+  <tbody>
+    <tr><td><strong>기술 스택</strong></td><td>2017년 제작 추정 (저작권 표기). 프레임워크 없는 전통적 웹 개발 방식. 반응형 미지원.</td><td><strong>최신 기술(Next.js, Vercel)로 모바일 최적화 및 훨씬 나은 UX/UI 제공 가능</strong></td></tr>
+    <tr><td><strong>보안 수준</strong></td><td>생년월일 6자리 인증은 <strong>매우 취약</strong>. 브루트포스 공격에 노출. 현행 개인정보보호법 기준 미달 가능성.</td><td><strong>카카오톡 간편인증, 휴대폰 본인인증 등 강력한 인증 수단 도입으로 신뢰성 확보</strong></td></tr>
+    <tr><td><strong>UX 한계</strong></td><td>라벨 없는 폼, 실시간 유효성 검증 부재, 다소 오래된 UI. 텍스트 위주로 정보 전달.</td><td><strong>직관적 UI, 시각적 대시보드(차트, 타임라인), 상태별 자동 알림 등 UX 혁신 가능</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout red">
+  <strong>핵심 시사점: 경쟁 시스템은 '구식'이다.</strong>
+  태성의 시스템은 시장을 선점했지만, 기술적으로 낡고 보안이 취약하며 사용자 경험이 좋지 않다. 우리는 <strong>모바일 친화적이고, 안전하며, 직관적인 UI/UX</strong>를 제공함으로써 압도적인 경쟁 우위를 점할 수 있다.
+</div>
+
+<h3>3.3 황해 vs 경쟁사 격차 분석</h3>
+<table>
+  <thead>
+    <tr><th>항목</th><th>황해 현재</th><th>태성</th><th>황해 목표</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>입예협 전용 홈페이지</td><td>❌</td><td>△</td><td><strong>✅ 독립 플랫폼</strong></td></tr>
+    <tr><td>AI 법률 상담</td><td>❌</td><td>❌</td><td><strong>✅ 업계 최초</strong></td></tr>
+    <tr><td>등기관리시스템</td><td>△ (내부용)</td><td>✅ (외부 공개)</td><td><strong>✅ 모바일 최적화 시스템</strong></td></tr>
+    <tr><td>보안 인증</td><td>-</td><td>❌ (취약)</td><td><strong>✅ 간편인증 도입</strong></td></tr>
+    <!-- ... -->
+  </tbody>
+</table>
+</section>
+
+<!-- ============================= PART 4 ============================= -->
+<div class="part-divider">PART 4 — 플랫폼 전략 방향</div>
+<section id="p3s1">
+  <!-- ... (이전 기획서와 동일한 내용 생략) ... -->
+</section>
+
+<!-- ============================= PART 5 ============================= -->
+<div class="part-divider">PART 5 — 페이지별 상세 설계</div>
+<section id="p4s1">
+<h2>5. 페이지별 상세 설계</h2>
+<h3>5.1 메인(홈) 페이지</h3>
+<!-- ... (이전 기획서와 동일한 와이어프레임) ... -->
+
+<h3>5.2 집단등기 신청 페이지 (/register)</h3>
+<!-- ... (이전 기획서와 동일한 내용) ... -->
+
+<h3>5.3 담당 단지 현황 페이지 (/districts)</h3>
+<ul>
+  <li><strong>검색/필터</strong>: 단지명 텍스트 검색, 지역(서울/인천/경기/기타), 상태(모집중/진행중/완료), 정렬(최신순/입주예정일/세대수)</li>
+  <li><strong>카드 그리드</strong>: 아파트 이미지 + 지역 태그 + 단지명 + 상태 + 세대수/신청자 수</li>
+  <li><strong>카드 클릭</strong>: ➡️ <strong>/districts/[id] (단지 상세 페이지)</strong>로 이동</li>
+</ul>
+
+<h3>5.4 <span class="new">v2.0</span> 담당 단지 상세 페이지 (/districts/[id])</h3>
+<p>단지 목록에서 특정 단지를 클릭했을 때 보이는 페이지. 입주예정자들에게 '우리 단지 전용 공간'이라는 인식을 준다.</p>
+<div class="wf">
+  <div class="wf-h">단지 상세 페이지 — 와이어프레임</div>
+  <div class="wf-b">
+    <div class="wf-gray wf-block" style="height:120px; line-height:1.2; text-align:left; padding:16px;">
+      <h3 style="font-size:16px;">인천 송도 ○○더샵 1차</h3>
+      <span style="font-size:12px; color:#555;">총 850세대 | 2026년 5월 입주 예정 | 담당 변호사: 김도유</span><br>
+      <div style="background:#555; height:8px; border-radius:4px; margin-top:8px;">
+        <div style="background:#197; width:35%; height:8px; border-radius:4px;"></div>
+      </div>
+      <span style="font-size:11px;">현재 298세대 신청 완료 (35%)</span>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin:12px 0 8px;">탭 메뉴</div>
+    <div class="grid4" style="margin-bottom:12px;">
+      <div class="wf-dark wf-block">단지 공지사항</div>
+      <div class="wf-block">등기 진행현황</div>
+      <div class="wf-block">자료실</div>
+      <div class="wf-block">Q&A 게시판</div>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;">단지 공지사항 목록</div>
+    <div style="display:flex; flex-direction:column; gap:6px; font-size:11.5px; text-align:left;">
+      <div class="wf-block">[필독] 집단등기 서류 제출 안내 (D-30) <span>2026.03.01</span></div>
+      <div class="wf-block">[공지] 잔금대출 은행 선정 결과 안내 <span>2026.02.25</span></div>
+      <div class="wf-block">[안내] 법무법인 더 에이치 황해 파트너 계약 완료 <span>2026.02.15</span></div>
+    </div>
+  </div>
+</div>
+<table>
+  <thead><tr><th>탭 메뉴</th><th>기능</th></tr></thead>
+  <tbody>
+    <tr><td><strong>단지 공지사항</strong></td><td>황해 법무법인이 해당 단지 입주예정자들에게만 보내는 중요 공지 (등기 일정, 서류 제출 등)</td></tr>
+    <tr><td><strong>등기 진행현황</strong></td><td>'등기관리시스템' 페이지로 링크. 개별 세대 조회 가능</td></tr>
+    <tr><td><strong>자료실</strong></td><td>필요 서류 양식(위임장 등), 사전점검 체크리스트 등 파일 다운로드</td></tr>
+    <tr><td><strong>Q&A 게시판</strong></td><td>해당 단지 입주민 전용 질문 게시판. 변호사 또는 AI가 답변.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.5 <span class="new">v2.0</span> 등기관리시스템 (황해 버전 /register/status)</h3>
+<p>태성의 eregister.co.kr을 벤치마킹하되, 보안과 UX를 대폭 강화한 황해 버전을 기획한다.</p>
+<h4>핵심 개선 방향</h4>
+<ol>
+  <li><strong>모바일 최적화</strong>: 반응형 디자인으로 스마트폰에서 모든 기능 완벽 지원</li>
+  <li><strong>강화된 인증</strong>: 생년월일 대신 **휴대폰 본인인증** 또는 **카카오 간편인증** 도입</li>
+  <li><strong>시각적 대시보드</strong>: 텍스트 위주가 아닌, 타임라인과 차트로 진행 상황을 한눈에 파악</li>
+</ol>
+<div class="wf">
+  <div class="wf-h">황해 등기관리시스템 — 개별 세대 조회 결과</div>
+  <div class="wf-b">
+    <div class="wf-block wf-gray" style="text-align:left; padding:12px;">
+      <strong style="font-size:14px;">101동 1203호 (홍길동님) 등기 진행 현황</strong><br>
+      <span style="font-size:11px;">최종 업데이트: 2026.03.03 15:00</span>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin:12px 0 8px;">타임라인</div>
+    <div style="display:flex; flex-direction:column; gap:8px; font-size:11.5px;">
+      <div class="wf-row"><div class="wf-dark wf-block" style="width:120px;">✅ 서류 제출 완료</div><div class="wf-block wf-fill">2026.02.20 제출하신 서류 검토 완료</div></div>
+      <div class="wf-row"><div class="wf-dark wf-block" style="width:120px;">✅ 취득세 납부 완료</div><div class="wf-block wf-fill">2026.02.28 위택스 납부 확인 완료</div></div>
+      <div class="wf-row"><div class="wf-block" style="width:120px; background:#e67e22; color:#fff;">➡️ 등기소 접수</div><div class="wf-block wf-fill">관할 등기소에 소유권이전등기 서류 접수 진행중 (예상 3~5 영업일 소요)</div></div>
+      <div class="wf-row"><div class="wf-gray wf-block" style="width:120px;">등기 완료</div><div class="wf-block wf-fill">등기소 처리 대기중</div></div>
+      <div class="wf-row"><div class="wf-gray wf-block" style="width:120px;">등기권리증 발송</div><div class="wf-block wf-fill">등기 완료 후 우편 발송 예정</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin:12px 0 8px;">제출 서류 목록</div>
+    <ul>
+      <li style="font-size:12px;">[완료] 주민등록등본</li>
+      <li style="font-size:12px;">[완료] 인감증명서</li>
+      <li style="font-size:12px;">[보완필요] 가족관계증명서 (상세) - <span style="color:#b00;">일반으로 제출됨. 상세로 재발급 필요.</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ============================= PART 6 ============================= -->
+<div class="part-divider">PART 6 — AI 법률 상담 시스템 상세 설계</div>
+
+<section id="p5s1">
+<h2>6. AI 법률 상담 시스템 상세 설계</h2>
+
+<h3>6.1 <span class="new">v2.0</span> AI 상담 vs 단순 Q&A 분리</h3>
+<div class="callout">
+  <strong>수정 요청 반영</strong>: 모든 질문을 AI 대화로 처리하는 대신, 예측 가능한 단순 질문은 Q&A 형식으로 즉시 보여주고, 복잡한 상황 설명이 필요한 경우에만 AI 대화형 상담을 진행하도록 분리한다.
+</div>
+<div class="compare">
+  <div class="c-col">
+    <div class="c-lbl">단순 Q&A (FAQ)</div>
+    <ul>
+      <li>"등기 비용 얼마예요?"</li>
+      <li>"필요 서류 목록 알려주세요."</li>
+      <li>"하자담보책임 기간은 몇 년인가요?"</li>
+      <li><strong>처리 방식</strong>: 미리 작성된 답변을 즉시 노출 (아코디언 UI)</li>
+    </ul>
+  </div>
+  <div class="c-col">
+    <div class="c-lbl">AI 대화형 상담</div>
+    <ul>
+      <li>"사전점검 때 누수를 발견했어요..."</li>
+      <li>"입주가 3개월 늦어진다고 합니다..."</li>
+      <li>"분양 계약서 내용과 다르게 시공됐어요..."</li>
+      <li><strong>처리 방식</strong>: AI가 사실관계 파악을 위한 3~5개 추가 질문 진행</li>
+    </ul>
+  </div>
+</div>
+<!-- ... -->
+
+<h3>6.4 <span class="new">v2.0</span> AI → 변호사 핸드오프 설계 (카카오 알림톡)</h3>
+<div class="callout">
+  <strong>수정 요청 반영</strong>: '변호사 연결하기' 버튼을 제거하고, 사실관계 수집 완료 후 카카오 알림톡으로 결과를 통보하는 플로우로 변경.
+</div>
+<h4>변경된 대화 종료 플로우</h4>
+<div class="flow">
+  <div class="fb">AI 사실관계<br>질문 3~5회</div>
+  <div class="fa">→</div>
+  <div class="fb">사실관계<br>요약 생성</div>
+  <div class="fa">→</div>
+  <div class="fb dark">"사실관계 수집 완료"<br>메시지 표시</div>
+  <div class="fa">→</div>
+  <div class="fb">연락처 수집</div>
+  <div class="fa">→</div>
+  <div class="fb">변호사 검토 후<br>카카오 알림톡 발송</div>
+</div>
+
+<h4>AI 최종 안내 메시지 예시</h4>
+<div class="chat-box">
+  <div class="chat-header">대화 종료 시점</div>
+  <div class="chat-body">
+    <div class="msg ai">
+      <div class="msg-label">더 에이치 AI</div>
+      <div class="bubble">네, 말씀해주신 내용을 모두 종합하여 사실관계 수집을 완료했습니다.</div>
+    </div>
+    <div class="final-msg">
+      <strong>✅ 사실관계 수집 완료</strong><br>
+      <span style="font-size:12px;">담당 변호사가 1~2 영업일 내 검토 후, 사건화 가능 여부와 진행 방향을 <strong>카카오 알림톡</strong>으로 보내드립니다.</span>
+    </div>
+    <div class="msg ai">
+      <div class="msg-label">더 에이치 AI</div>
+      <div class="bubble">알림톡을 받으실 연락처를 남겨주시겠어요?</div>
+    </div>
+  </div>
+</div>
+<!-- ... 나머지 섹션은 이전 기획서와 거의 동일하게 유지 ... -->
+</section>
+
+<!-- ============================= PART 7 & 8 ============================= -->
+<div class="part-divider">PART 7 & 8 — 개발 로드맵 & 기대 효과</div>
+<section id="p6s1">
+<h2>7. 개발 로드맵 & 우선순위</h2>
+<p>v2.0 수정사항을 반영한 개발 로드맵입니다.</p>
+<table>
+  <thead><tr><th>Sprint</th><th>기간</th><th>주요 작업 항목</th><th>우선순위</th></tr></thead>
+  <tbody>
+    <tr><td><strong>S1 (2주)</strong></td><td>MVP 론칭</td><td>헤더/히어로/카드 교체, 집단등기 신청 폼</td><td><span class="p1">P1</span></td></tr>
+    <tr><td><strong>S2 (2주)</strong></td><td>AI 상담 론칭</td><td>B2C AI 챗봇(알림톡 플로우), Q&A 페이지</td><td><span class="p1">P1</span></td></tr>
+    <tr><td><strong>S3 (4주)</strong></td><td>핵심 기능 강화</td><td>비용 계산기, 단지 목록/상세 페이지, B2B AI</td><td><span class="p2">P2</span></td></tr>
+    <tr><td><strong>S4 (4주)</strong></td><td>관리 시스템</td><td><strong>황해 등기관리시스템</strong> (개인/협의회 대시보드)</td><td><span class="p2">P2</span></td></tr>
+  </tbody>
+</table>
+</section>
+<section id="p7s1">
+<h2>8. 기대 효과 & 수익 모델</h2>
+<!-- ... -->
+</section>
+
+<footer>
+  <p>법무법인 더 에이치 황해 — 입주예정자협의회 법률 AI 플랫폼 종합 기획서 v2.0 | 2026. 03. 03</p>
+</footer>
+</div>
+</body>
+</html>
